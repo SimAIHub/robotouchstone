@@ -1,0 +1,11 @@
+.git
+.github
+docs
+install
+scripts
+*.md
+!README.md
+!LICENSE
+rt-output
+dist/*.tar.gz
+dist/*.zip
