@@ -35,13 +35,14 @@ Paid capabilities are not in the public download. They arrive inside the signed 
 
 ## The 14-day trial
 
-Each email address can activate one 14-day full-feature trial. The flow:
+Licenses are issued by email. To start a 14-day full-feature trial — the complete product, not a demo — write to **support@simaihub.com** from the email address you want licensed. You receive an activation package (`robotouchstone-activation-*.zip`); import it once:
 
-1. register the email once (`touchstone account apply --email <you@example.com>` or in the browser UI) — a 6-digit verification code is emailed to you;
-2. verify with the code (`touchstone account verify --email <you@example.com> --code <code>`);
-3. start the trial: in the UI 账户 → 免费试用 14 天（全功能）, or `touchstone account trial --email <you@example.com>`.
+```bash
+touchstone activate robotouchstone-activation-*.zip
+# or in the browser UI: 账户 → 导入激活包
+```
 
-Steps 1–3 need a one-time network connection to the SimAIHub account service. The resulting license and capability pack are installed locally and everything — including trial use itself — runs offline afterwards. When the trial expires the product returns to the Free tier; your sessions, reports, and derived data remain fully readable. A trial does not obligate anything and takes no payment information.
+The license and the full capability pack are installed locally, and everything — including trial use itself — runs offline afterwards; no account service connection is needed at any point. When the trial expires the product returns to the Free tier; your sessions, reports, and derived data remain fully readable. A trial does not obligate anything and takes no payment information.
 
 ## Checking what is active
 

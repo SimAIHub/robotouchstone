@@ -35,7 +35,7 @@ The public download is the **Free** tier. It is genuinely useful on its own, for
 
 The Free verdict is always computed from real measurements — never upgraded or downgraded because of payment status. What the paid tier adds is depth (full finding detail), breadth (more modes), declaration verification, and repair.
 
-When a Free user runs a paid mode, the product says exactly that and exits; nothing is silently skipped. A 14-day full-feature trial is available per email address — see [docs/free-and-paid.md](docs/free-and-paid.md).
+When a Free user runs a paid mode, the product says exactly that and exits; nothing is silently skipped. A 14-day full-feature trial is available on request — see [docs/free-and-paid.md](docs/free-and-paid.md).
 
 ## Requirements
 

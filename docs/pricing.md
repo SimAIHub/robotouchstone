@@ -21,7 +21,7 @@ Annual billing is a fixed price, not a calculation: Pro $950/year, Team $5,750/y
 
 ## The free trial
 
-Every email address can activate **one 14-day full-feature trial** — the complete product, not a demo. Email verification requires a one-time connection to the SimAIHub account service; everything afterwards runs offline. No payment information is taken for the trial.
+Every customer can start **one 14-day full-feature trial** — the complete product, not a demo. Write to **support@simaihub.com** and you receive an activation package by email; one import unlocks everything and runs fully offline. No payment information is taken for the trial.
 
 ## What "offline" means for licensing
 

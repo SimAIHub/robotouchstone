@@ -1,6 +1,6 @@
 # Running the account service (Enterprise / vendor operations)
 
-RoboTouchstone audits never need a network connection. The optional account service exists for exactly three things: email verification, license/activation-package delivery, and seat management across machines. Customers on Pro/Team normally use the vendor-hosted service at SimAIHub. Enterprise customers may run the same service inside their own network.
+RoboTouchstone audits never need a network connection. The optional account service exists for exactly three things: email verification, license/activation-package delivery, and seat management across machines. **The product is fully commercial without it**: licenses are signed offline and delivered as activation packages by email — self-service accounts are a convenience layer, not a requirement. When no account service is configured, the product honestly directs customers to the email channel instead of exposing dead-end registration forms. Enterprise customers may run the same service inside their own network.
 
 This page describes the deployment. It is written for operators, not end users.
 

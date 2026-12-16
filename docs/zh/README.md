@@ -82,12 +82,14 @@ touchstone selfcheck
 
 ## 14 天全功能试用
 
-每个邮箱可申请一次：
+许可证通过邮件签发。用你希望授权的邮箱发邮件到 **support@simaihub.com** 申请试用，会收到激活包（`robotouchstone-activation-*.zip`），导入一次即可：
 
-- 浏览器界面：账户 → 免费试用 14 天（全功能）
-- 或命令行：`touchstone account trial --email <你的邮箱>`
+```bash
+touchstone activate robotouchstone-activation-*.zip
+# 或在浏览器界面：账户 → 导入激活包
+```
 
-试用需要**一次性**联网到 SimAIHub 账户服务做邮箱验证。许可证与功能包安装到本机后，全部功能离线运行。试用到期自动回到免费版；既有会话、报告、派生数据不受影响。
+许可证与完整功能包安装到本机，之后全部功能离线运行，任何环节都不需要连接账户服务。试用到期自动回到免费版；既有会话、报告、派生数据不受影响。
 
 ## 本地浏览器界面
 
