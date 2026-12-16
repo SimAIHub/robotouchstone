@@ -15,8 +15,7 @@ Do not claim or rely on other platforms unless the release notes for your versio
 Use the exact version published in GitHub Releases:
 
 ```bash
-export RT_VERSION=0.1.0   # replace with the release you intend to use
-docker pull ghcr.io/simaihub/robotouchstone:${RT_VERSION}
+docker pull ghcr.io/simaihub/robotouchstone:0.1.0   # substitute the release you intend to use
 ```
 
 For production acceptance work, avoid mutable tags such as `latest`. Record the image digest in the audit evidence when required.
@@ -43,11 +42,16 @@ mkdir -p rt-output
 docker run --rm --network none \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  ghcr.io/simaihub/robotouchstone:0.1.0 \
   run /data/<dataset> --mode M1 --out /out/session
 ```
 
 Replace `/path/to/datasets` and `<dataset>` with actual paths. The report will be written below `rt-output/session/`.
+
+Two details that matter:
+
+- **`mkdir -p rt-output` first, always.** The container runs as a non-root user. If docker auto-creates a missing host directory at mount time it is owned by root and the container cannot write into it; creating it yourself first avoids that failure mode entirely.
+- **The two mounts are host↔container pairs.** `-v A:B` makes host path `A` appear inside the container as `B`. Input is read-only (`:ro`); `/out` is the only writable payload location, so everything the audit produces under `/out/session` is the same files as `rt-output/session` on the host.
 
 ## Local web UI on Linux
 
@@ -59,7 +63,7 @@ On Linux, use host networking:
 docker run --rm --network host \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  ghcr.io/simaihub/robotouchstone:0.1.0 \
   ui --data-root /data --session-root /out/ui --port 8765 --no-browser
 ```
 

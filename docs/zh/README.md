@@ -37,26 +37,23 @@ RoboTouchstone 回答一个问题：**这份机器人演示数据，适不适合
 
 ## 快速上手（三步）
 
-**1. 拉取镜像。** 版本号以最新 GitHub Release 为准，生产审计不要用浮动版本：
+**1. 运行 M1 审计**——一行准备、一条命令（首次运行 docker 会自动拉取镜像）。把 `/path/to/datasets` 和 `<dataset>` 换成真实路径：
 
 ```bash
-export RT_VERSION=0.1.0   # 替换为实际发布版本
-docker pull ghcr.io/simaihub/robotouchstone:${RT_VERSION}
-```
+mkdir -p rt-output   # 输出目录必须你先建：容器以非 root 运行，docker 自动创建的目录属 root 会写不进去
 
-**2. 运行 M1 审计。** 数据只读挂载，输出到独立目录。把 `/path/to/datasets` 和 `<dataset>` 换成真实路径：
-
-```bash
-mkdir -p rt-output
-
-docker run --rm --network none \
+docker run --rm \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  ghcr.io/simaihub/robotouchstone:0.1.0 \
   run /data/<dataset> --mode M1 --out /out/session
 ```
 
-**3. 打开报告** `rt-output/session/report.html`。同目录下还有机器可读的 `report.json` 与 `verdict.json`。
+两个 `-v` 挂载是宿主机↔容器的目录映射：你机器上的 `/path/to/datasets` 在容器内以只读身份出现为 `/data`；`rt-output` 出现为可写的 `/out`。审计写入 `/out/session` 的一切，就是你机器上 `rt-output/session` 里的文件——同一份文件的两个视角。
+
+**2. 打开报告** `rt-output/session/report.html`。同目录下还有机器可读的 `report.json` 与 `verdict.json`。
+
+想现场验证离线性，给同一条命令加上 `--network none` 即可。生产审计请固定精确版本标签（如上）而不是浮动标签，并按 [../release-verification.md](../release-verification.md) 校验镜像。
 
 这就是一个完整的免费工作流：无账户、无网络、无许可证。
 
@@ -99,7 +96,7 @@ touchstone activate robotouchstone-activation-*.zip
 docker run --rm --network host \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  ghcr.io/simaihub/robotouchstone:0.1.0 \
   ui --data-root /data --session-root /out/ui --port 8765 --no-browser
 ```
 

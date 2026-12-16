@@ -14,13 +14,7 @@ Do not use re-uploaded installers or images from unknown accounts.
 
 ## 2. Pin the version
 
-For reproducible audits, use a versioned tag rather than `latest`:
-
-```bash
-export RT_VERSION=0.1.0   # example only; use the actual release version
-```
-
-Record the version in procurement or acceptance evidence.
+For reproducible audits, use a versioned tag rather than `latest` — the commands below use `0.1.0` as the example; substitute the actual release version. Record the version in procurement or acceptance evidence.
 
 ## 3. Verify release file checksums
 
@@ -43,7 +37,7 @@ Only install artifacts whose checksums match.
 After pulling the image, inspect it:
 
 ```bash
-docker image inspect ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+docker image inspect ghcr.io/simaihub/robotouchstone:0.1.0 \
   --format '{{json .RepoDigests}}'
 ```
 

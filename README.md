@@ -50,26 +50,23 @@ Windows and macOS use is not ruled out, but should be treated as unverified unti
 
 Three steps. Replace `/path/to/datasets` and `<dataset>` with real paths.
 
-**1. Pull the image.** Choose the version shown in the newest GitHub Release — do not use a floating version in production audits:
+**1. Run an M1 audit** — one setup line, one command (docker pulls the image automatically on first use):
 
 ```bash
-export RT_VERSION=0.1.0   # replace with the released version
-docker pull ghcr.io/simaihub/robotouchstone:${RT_VERSION}
-```
+mkdir -p rt-output   # output folder you own — the container runs as a non-root user and cannot write into a root-owned auto-created one
 
-**2. Run an M1 audit.** Input data is mounted read-only; output goes to a separate writable directory:
-
-```bash
-mkdir -p rt-output
-
-docker run --rm --network none \
+docker run --rm \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  ghcr.io/simaihub/robotouchstone:0.1.0 \
   run /data/<dataset> --mode M1 --out /out/session
 ```
 
-**3. Open the report** at `rt-output/session/report.html`. The same directory holds the machine-readable `report.json` and `verdict.json`.
+The two `-v` mounts connect the two sides: `/path/to/datasets` on your machine appears read-only inside the container as `/data`, and `rt-output` appears as the writable `/out`. Everything the audit writes to `/out/session` lands in `rt-output/session` on your machine — same files, two views.
+
+**2. Open the report** at `rt-output/session/report.html`. The same directory holds the machine-readable `report.json` and `verdict.json`.
+
+Proof-of-offline variant: adding `--network none` to the same command demonstrates that the audit never touches the network. For repeated production audits pin the exact version tag (as above) rather than a floating one, and verify the image against the release checksums — see [docs/release-verification.md](docs/release-verification.md).
 
 That is a complete free workflow: no account, no network, no license. More walkthroughs — declarations, the browser UI, session cleanup — are in [docs/quickstart.md](docs/quickstart.md).
 
@@ -99,7 +96,7 @@ The UI binds to loopback for security. On Linux, use host networking rather than
 docker run --rm --network host \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  ghcr.io/simaihub/robotouchstone:0.1.0 \
   ui --data-root /data --session-root /out/ui --port 8765 --no-browser
 ```
 

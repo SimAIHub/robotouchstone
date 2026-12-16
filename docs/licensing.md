@@ -44,12 +44,11 @@ docker volume create robotouchstone-home
 With the activation package in a local directory such as `$PWD/activation`:
 
 ```bash
-export RT_VERSION=0.1.0   # replace with your version
 
 docker run --rm --network none \
   -v "$PWD/activation:/activation:ro" \
   -v robotouchstone-home:/home/touchstone/.robotouchstone \
-  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  ghcr.io/simaihub/robotouchstone:0.1.0 \
   activate /activation/robotouchstone-activation-<customer>.zip
 ```
 
@@ -60,7 +59,7 @@ docker run --rm --network none \
   -v robotouchstone-home:/home/touchstone/.robotouchstone \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  ghcr.io/simaihub/robotouchstone:0.1.0 \
   run /data/<dataset> --mode M2 --out /out/session
 ```
 
