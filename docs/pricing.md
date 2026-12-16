@@ -29,4 +29,4 @@ Licenses are offline-signed files. After a one-time activation import, the audit
 
 ## Purchase
 
-Email support@simaihub.com with your organization name, desired tier, and billing period. Activation packages are delivered customer-specifically through the agreed secure channel.
+Email support@simaihub.com with your organization name, desired tier, and billing period. We reply within one business day with payment instructions; your activation package is delivered within one business day after payment is confirmed, through the agreed secure channel.
