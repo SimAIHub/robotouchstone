@@ -19,7 +19,7 @@ docker run --rm --network none \
   run /data/<dataset> --mode M1 --out /out/session
 ```
 
-The command performs the local audit pipeline and writes the session directory. The original dataset is mounted read-only.
+The command performs the local audit pipeline and writes the session directory. The original dataset is mounted read-only. No account or license is needed for M1 — this works in the Free tier forever.
 
 ## 2. Inspect the report
 
@@ -29,9 +29,11 @@ Open the HTML report written below the output directory, normally:
 rt-output/session/report.html
 ```
 
-The JSON report and machine-readable verdict are written in the same session directory. Exact files depend on the selected mode and enabled entitlement.
+The JSON report and machine-readable verdict are written in the same session directory. In the Free tier the report tells you exactly what it shows and what it does not — see [Free and paid capabilities](free-and-paid.md).
 
 ## 3. Generate a declaration template
+
+A declaration records what the supplier claims about the dataset. RoboTouchstone can compare it against measurement (declaration verification is a paid capability):
 
 ```bash
 docker run --rm --network none \
@@ -40,7 +42,7 @@ docker run --rm --network none \
   declare --mode M1 --out /out/declaration.yaml
 ```
 
-Edit the generated YAML according to the supplier or dataset declaration, then run with it:
+Edit the generated YAML according to the supplier's declaration, then audit with it:
 
 ```bash
 docker run --rm --network none \
@@ -52,7 +54,7 @@ docker run --rm --network none \
     --out /out/session-with-declaration
 ```
 
-Declaration verification requires the corresponding paid entitlement. Without a license, RoboTouchstone runs in the Free tier.
+In the Free tier the audit still runs fully, but declaration verification is not executed and the report says so explicitly — it never silently skips it.
 
 ## 4. Use the browser UI on Linux
 
@@ -66,7 +68,23 @@ docker run --rm --network host \
 
 Open the exact localhost URL printed in the terminal. It contains a random token for that UI session.
 
-## 5. Clean up a session
+## 5. Activate paid capabilities
+
+After purchase you receive one activation package. Import it once into a persistent volume — full instructions in [licensing.md](licensing.md):
+
+```bash
+docker volume create robotouchstone-home
+
+docker run --rm --network none \
+  -v "$PWD/activation:/activation:ro" \
+  -v robotouchstone-home:/home/touchstone/.robotouchstone \
+  "$RT_IMAGE" \
+  activate /activation/robotouchstone-activation-<customer>.zip
+```
+
+Add `-v robotouchstone-home:/home/touchstone/.robotouchstone` to all later commands so they see the activated state.
+
+## 6. Clean up a session
 
 ```bash
 docker run --rm --network none \
@@ -75,4 +93,4 @@ docker run --rm --network none \
   purge --session /out/session --yes
 ```
 
-This removes the selected audit session directory only. It does not touch the original dataset.
+This removes the selected audit session directory only. It never touches the original dataset.

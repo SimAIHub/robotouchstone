@@ -1,0 +1,123 @@
+# SimAIHub RoboTouchstone 使用说明
+
+面向用途的机器人数据验收审计与可训练性验证。
+
+RoboTouchstone 回答一个问题：**这份机器人演示数据，适不适合你说的那个训练/验收用途？** 它独立扫描数据（不依赖供应方说法）、把实测值与声明对照、报告矛盾与证据，全程不改动原始数据集。
+
+**本地优先**：审计引擎在你的机器上运行，不上传数据集、报告、遥测或崩溃数据。注册、购买、许可证交付是独立的可选网络步骤；审计执行本身完全在本地。
+
+[English documentation](../../README.md)
+
+## 关于本仓库
+
+这是 SimAIHub RoboTouchstone 的官方客户分发与文档仓库。仓库有意**不包含**产品源码树。官方分发制品：
+
+- Docker 镜像：`ghcr.io/simaihub/robotouchstone:<版本>`
+- GitHub Releases 中的版本化文件：wheel、校验和、发布说明
+
+请勿使用其他 GitHub 账号发布的 RoboTouchstone 镜像或安装包。
+
+## 免费版与付费版
+
+公开下载的就是**免费版**。它本身就有真实价值：永久有效、无需账户、无需联网。
+
+| | 免费版 | Pro / Team / Enterprise |
+|---|---|---|
+| M1 模仿学习审计：扫描、检测、裁决 | ✓ | ✓ |
+| M2–M4、M6–M8（VLA、世界模型、离线强化学习、采购验收、评测回放、混合审计） | — | ✓ |
+| 声明-实测对照（DV） | — | ✓ |
+| 修复规划与修复应用 | — | ✓ |
+| 报告明细 | 部分发现、逐 episode 详查有上限 | 完整 |
+| 席位 | — | Pro 1 席 · Team 8 席 · Enterprise 合同 |
+| 离线激活 | — | ✓，一个激活包 |
+
+免费版的裁决永远基于真实测量——不会因为付费与否而拔高或压低。付费版增加的是深度（完整发现明细）、广度（更多模式）、声明对照和修复能力。
+
+免费版运行付费模式时，产品会明确告知并退出，不会静默跳过任何检查。每个邮箱可申请一次 14 天全功能试用，见下文。
+
+## 快速上手（三步）
+
+**1. 拉取镜像。** 版本号以最新 GitHub Release 为准，生产审计不要用浮动版本：
+
+```bash
+export RT_VERSION=0.1.0   # 替换为实际发布版本
+docker pull ghcr.io/simaihub/robotouchstone:${RT_VERSION}
+```
+
+**2. 运行 M1 审计。** 数据只读挂载，输出到独立目录。把 `/path/to/datasets` 和 `<dataset>` 换成真实路径：
+
+```bash
+mkdir -p rt-output
+
+docker run --rm --network none \
+  -v /path/to/datasets:/data:ro \
+  -v "$PWD/rt-output:/out" \
+  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  run /data/<dataset> --mode M1 --out /out/session
+```
+
+**3. 打开报告** `rt-output/session/report.html`。同目录下还有机器可读的 `report.json` 与 `verdict.json`。
+
+这就是一个完整的免费工作流：无账户、无网络、无许可证。
+
+**界面语言**：CLI 跟随系统区域——`zh*` 区域为中文，其余默认英文。Docker 容器里区域通常未设置，中文用户请加 `-e ROBOTOUCHSTONE_LANG=zh`（强制英文用 `ROBOTOUCHSTONE_LANG=en`）。报告与浏览器界面有各自的语言切换。
+
+## 解锁付费功能
+
+购买后你会收到**一个文件**：激活包 `robotouchstone-activation-<客户>.zip`，内含许可证与完整功能包。导入一次即可：
+
+```bash
+touchstone activate robotouchstone-activation-<customer>.zip
+```
+
+Docker 用户使用持久卷保存激活状态，完整命令见 [licensing.md（英文）](../licensing.md)。审计机器不需要联网——激活包可以通过合规的离线介质拷贝导入。
+
+随时核验当前授权状态：
+
+```bash
+touchstone selfcheck
+```
+
+显示许可证档位、席位、到期日、完整功能包状态、离线性静态保证与依赖情况。
+
+## 14 天全功能试用
+
+每个邮箱可申请一次：
+
+- 浏览器界面：账户 → 免费试用 14 天（全功能）
+- 或命令行：`touchstone account trial --email <你的邮箱>`
+
+试用需要**一次性**联网到 SimAIHub 账户服务做邮箱验证。许可证与功能包安装到本机后，全部功能离线运行。试用到期自动回到免费版；既有会话、报告、派生数据不受影响。
+
+## 本地浏览器界面
+
+界面只绑定回环地址。Linux 上用 host 网络而不是端口映射：
+
+```bash
+docker run --rm --network host \
+  -v /path/to/datasets:/data:ro \
+  -v "$PWD/rt-output:/out" \
+  ghcr.io/simaihub/robotouchstone:${RT_VERSION} \
+  ui --data-root /data --session-root /out/ui --port 8765 --no-browser
+```
+
+终端会打印带随机令牌的 localhost 地址，在浏览器打开该地址即可。不要把界面暴露到局域网地址。
+
+## 更多文档（英文）
+
+- [快速上手](../quickstart.md)
+- [Docker 安装](../install-docker.md)
+- [免费与付费能力边界](../free-and-paid.md)
+- [许可证与激活](../licensing.md)
+- [离线激活](../offline-activation.md)
+- [安全模型](../security-model.md)
+- [发布校验](../release-verification.md)
+
+## 支持
+
+- 邮箱：support@simaihub.com
+- 安全问题报告：见 [SECURITY.md](../../SECURITY.md)
+
+## 许可证
+
+专有软件，见 [LICENSE](../../LICENSE)。下载制品本身不授予超出适用许可证或客户协议之外的任何权利。

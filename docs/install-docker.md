@@ -28,7 +28,7 @@ A typical host layout is:
 ```text
 /path/to/datasets/       input datasets, mounted read-only
 /path/to/rt-output/      audit sessions, reports, derived data
-license/                 license.json received from SimAIHub
+activation/              the activation package received from SimAIHub (paid tiers)
 ```
 
 Do not place the audit output directory inside the input dataset. Doing so can contaminate later scans.
