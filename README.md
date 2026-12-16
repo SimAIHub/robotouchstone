@@ -102,6 +102,18 @@ docker run --rm --network host \
 
 The terminal prints a localhost URL containing a per-session random token. Open that exact URL in a browser. Do not expose the UI to a LAN address.
 
+## Prefer pip over Docker?
+
+Download `simaihub_robotouchstone-<version>-py3-none-any.whl` and `SHA256SUMS.txt` from [Releases](https://github.com/SimAiHub/robotouchstone/releases), verify the checksum, then install with the full free-tier feature set (local UI, video datasets, UMI/zarr inputs — the `[all]` extra does not include torch):
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS.txt
+pip install './simaihub_robotouchstone-0.1.0-py3-none-any.whl[all]'
+touchstone selfcheck
+```
+
+Linux is the verified platform. Everything afterwards — audit commands, activation, the local UI — is identical to the Docker flow.
+
 ## Documentation
 
 - [Quick start](docs/quickstart.md)

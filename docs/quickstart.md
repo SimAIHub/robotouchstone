@@ -1,6 +1,6 @@
 # Quick start
 
-This quick start uses the Docker distribution. Replace version and dataset placeholders before running commands.
+This quick start uses the Docker distribution. (Prefer pip? See the pip installation section in the repository README — install the wheel with the `[all]` extra for the full free-tier feature set.). Replace version and dataset placeholders before running commands.
 
 Replace `/path/to/datasets` and `<dataset>` with real paths everywhere below. `0.1.0` is the release version — substitute the one you intend to use.
 

@@ -102,6 +102,18 @@ docker run --rm --network host \
 
 终端会打印带随机令牌的 localhost 地址，在浏览器打开该地址即可。不要把界面暴露到局域网地址。
 
+## 不用 Docker、用 pip？
+
+从 [Releases](https://github.com/SimAiHub/robotouchstone/releases) 下载 `simaihub_robotouchstone-<版本>-py3-none-any.whl` 和 `SHA256SUMS.txt`，校验哈希后用完整免费功能集安装（本地界面、视频数据集、UMI/zarr 输入——`[all]` extra 不含 torch）：
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS.txt
+pip install './simaihub_robotouchstone-0.1.0-py3-none-any.whl[all]'
+touchstone selfcheck
+```
+
+已验证平台为 Linux。之后的审计命令、激活、本地界面与 Docker 流程完全一致。
+
 ## 更多文档（英文）
 
 - [快速上手](../quickstart.md)
