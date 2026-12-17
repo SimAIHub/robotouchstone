@@ -45,7 +45,7 @@ mkdir -p rt-output   # 输出目录必须你先建：容器以非 root 运行，
 docker run --rm \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.1.0 \
+  ghcr.io/simaihub/robotouchstone:0.2.0 \
   run /data/<dataset> --mode M1 --out /out/session
 ```
 
@@ -96,7 +96,7 @@ touchstone activate robotouchstone-activation-*.zip
 docker run --rm --network host \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.1.0 \
+  ghcr.io/simaihub/robotouchstone:0.2.0 \
   ui --data-root /data --session-root /out/ui --port 8765 --no-browser
 ```
 
@@ -108,7 +108,7 @@ docker run --rm --network host \
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS.txt
-pip install './simaihub_robotouchstone-0.1.0-py3-none-any.whl[all]'
+pip install './simaihub_robotouchstone-0.2.0-py3-none-any.whl[all]'
 touchstone selfcheck
 ```
 

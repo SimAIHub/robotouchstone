@@ -15,7 +15,7 @@ Do not claim or rely on other platforms unless the release notes for your versio
 Use the exact version published in GitHub Releases:
 
 ```bash
-docker pull ghcr.io/simaihub/robotouchstone:0.1.0   # substitute the release you intend to use
+docker pull ghcr.io/simaihub/robotouchstone:0.2.0   # substitute the release you intend to use
 ```
 
 For production acceptance work, avoid mutable tags such as `latest`. Record the image digest in the audit evidence when required.
@@ -42,7 +42,7 @@ mkdir -p rt-output
 docker run --rm --network none \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.1.0 \
+  ghcr.io/simaihub/robotouchstone:0.2.0 \
   run /data/<dataset> --mode M1 --out /out/session
 ```
 
@@ -63,7 +63,7 @@ On Linux, use host networking:
 docker run --rm --network host \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.1.0 \
+  ghcr.io/simaihub/robotouchstone:0.2.0 \
   ui --data-root /data --session-root /out/ui --port 8765 --no-browser
 ```
 

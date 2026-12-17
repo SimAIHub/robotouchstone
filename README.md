@@ -58,7 +58,7 @@ mkdir -p rt-output   # output folder you own — the container runs as a non-roo
 docker run --rm \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.1.0 \
+  ghcr.io/simaihub/robotouchstone:0.2.0 \
   run /data/<dataset> --mode M1 --out /out/session
 ```
 
@@ -96,7 +96,7 @@ The UI binds to loopback for security. On Linux, use host networking rather than
 docker run --rm --network host \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.1.0 \
+  ghcr.io/simaihub/robotouchstone:0.2.0 \
   ui --data-root /data --session-root /out/ui --port 8765 --no-browser
 ```
 
@@ -108,7 +108,7 @@ Download `simaihub_robotouchstone-<version>-py3-none-any.whl` and `SHA256SUMS.tx
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS.txt
-pip install './simaihub_robotouchstone-0.1.0-py3-none-any.whl[all]'
+pip install './simaihub_robotouchstone-0.2.0-py3-none-any.whl[all]'
 touchstone selfcheck
 ```
 
