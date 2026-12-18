@@ -62,7 +62,7 @@ docker run --rm \
 
 **2. 打开报告** `rt-output/session/report.html`。同目录下还有机器可读的 `report.json` 与 `verdict.json`。
 
-想现场验证离线性，给同一条命令加上 `--network none` 即可。生产审计请固定精确版本标签（如上）而不是浮动标签，并按 [../release-verification.md](../release-verification.md) 校验镜像。
+想现场验证离线性，给同一条命令加上 `--network none` 即可。生产审计请固定精确版本标签（如上）而不是浮动标签，并按 [../release-verification.md](./release-verification.md) 校验镜像。
 
 这就是一个完整的免费工作流：无账户、无网络、无许可证。
 
@@ -76,7 +76,7 @@ docker run --rm \
 touchstone activate robotouchstone-activation-<customer>.zip
 ```
 
-Docker 用户使用持久卷保存激活状态，完整命令见 [licensing.md（英文）](../licensing.md)。审计机器不需要联网——激活包可以通过合规的离线介质拷贝导入。
+Docker 用户使用持久卷保存激活状态，完整命令见 [licensing.md（英文）](./licensing.md)。审计机器不需要联网——激活包可以通过合规的离线介质拷贝导入。
 
 随时核验当前授权状态：
 
@@ -125,13 +125,13 @@ touchstone selfcheck
 
 ## 更多文档（英文）
 
-- [快速上手](../quickstart.md)
-- [Docker 安装](../install-docker.md)
-- [免费与付费能力边界](../free-and-paid.md)
-- [许可证与激活](../licensing.md)
-- [离线激活](../offline-activation.md)
-- [安全模型](../security-model.md)
-- [发布校验](../release-verification.md)
+- [快速上手](./quickstart.md)
+- [Docker 安装](./install-docker.md)
+- [免费与付费能力边界](./free-and-paid.md)
+- [许可证与激活](./licensing.md)
+- [离线激活](./offline-activation.md)
+- [安全模型](./security-model.md)
+- [发布校验](./release-verification.md)
 
 ## 支持
 
