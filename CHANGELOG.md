@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — patch release
+
+- Fix: Free-tier per-episode detail cap (20) is now enforced consistently — 0.2.0 computed per-episode metrics for up to 40 episodes, exceeding the documented cap; coverage disclosure now matches actual computation. Paid tiers unaffected.
+- Fix: English reports no longer contain an untranslated Chinese coverage note in the quality-export section when the detail cap applies.
+- Docs: input data formats and a verified end-to-end walkthrough with the 8 MB public `lerobot/pusht` sample dataset; English report generation documented; `verify_checksums.sh` works from any directory.
+- Existing activation packages remain valid — the fixes are entirely in the core; the full capability pack is unchanged.
+
 ## 0.2.0 — purpose-fit release
 
 - New audit purpose: reference demonstrations for VLA RL post-training (M4 `purpose: rl_posttrain`), with success-criterion availability (RLP-001) and initial-state coverage (RLP-002) checks; missing reward/done is the expected form for this purpose.
