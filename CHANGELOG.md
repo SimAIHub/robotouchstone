@@ -1,11 +1,15 @@
 # Changelog
 
-## 0.2.1 — patch release
+## 0.3.0 — purpose-fit repair batch (supersedes the never-released 0.2.1 tag)
 
-- Fix: Free-tier per-episode detail cap (20) is now enforced consistently — 0.2.0 computed per-episode metrics for up to 40 episodes, exceeding the documented cap; coverage disclosure now matches actual computation. Paid tiers unaffected.
-- Fix: English reports no longer contain an untranslated Chinese coverage note in the quality-export section when the detail cap applies.
-- Docs: input data formats and a verified end-to-end walkthrough with the 8 MB public `lerobot/pusht` sample dataset; English report generation documented; `verify_checksums.sh` works from any directory.
-- Existing activation packages remain valid — the fixes are entirely in the core; the full capability pack is unchanged.
+- New: held-frame time-axis detection and synchronized dedup repair (TIM-008 / R-DEDUP-HELD-FRAMES) — periodic duplicate-row signature detection with effective content rate; repair keeps table/video frame-exact per episode, halves fps metadata, preserves final frames, verification-closed.
+- New: verified absolute↔delta action-type conversion (ACT-013 / R-CONVERT-ACTION-TYPE) — triggered by the declared target representation (`mode_specific.target_action_representation`), never guessed; quaternion structures and echo-recorded actions refused.
+- New: episode-volume sufficiency hints (VOL-001) — honest empirical guidance, never a verdict.
+- New: M6 purpose-oriented acceptance checklists — `declare --mode M6 --purpose X` generates requirement checklists in purpose language across six templates; AQL/evidence machinery unchanged.
+- Fix: Free-tier per-episode detail cap (20) enforced consistently — 0.2.0 computed metrics for up to 40 episodes; disclosure now matches computation. Paid tiers unaffected.
+- Fix: English reports no longer contain an untranslated Chinese coverage note in the quality-export section; declaration-vs-verification wording distinguishes the three states honestly.
+- Docs: input data formats and a verified end-to-end walkthrough with the 8 MB public `lerobot/pusht` sample dataset; English report generation documented; full Chinese documentation tree (docs/zh/).
+- Note: the 0.2.1 tag existed briefly during staging but was never released; everything it contained is included here. **Activation packages must be re-issued for 0.3.0** — the signed capability pack is versioned 0.3.0 (core 0.3.x only); contact support@simaihub.com.
 
 ## 0.2.0 — purpose-fit release
 

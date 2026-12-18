@@ -15,7 +15,7 @@ Docker 是 Linux 客户的推荐安装方式，因为它把 Python 运行时、�
 使用 GitHub Releases 中发布的精确版本：
 
 ```bash
-docker pull ghcr.io/simaihub/robotouchstone:0.2.1   # 替换为你实际使用的发布版本
+docker pull ghcr.io/simaihub/robotouchstone:0.3.0   # 替换为你实际使用的发布版本
 ```
 
 生产验收工作中避免使用 `latest` 之类的浮动标签。如有要求，在审计证据中记录镜像 digest。
@@ -42,7 +42,7 @@ mkdir -p rt-output
 docker run --rm --network none \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.2.1 \
+  ghcr.io/simaihub/robotouchstone:0.3.0 \
   run /data/<dataset> --mode M1 --out /out/session
 ```
 
@@ -63,7 +63,7 @@ docker run --rm --network none \
 docker run --rm --network host \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.2.1 \
+  ghcr.io/simaihub/robotouchstone:0.3.0 \
   ui --data-root /data --session-root /out/ui --port 8765 --no-browser
 ```
 

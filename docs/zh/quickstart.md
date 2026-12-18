@@ -2,7 +2,7 @@
 
 本快速上手使用 Docker 分发。（更偏好 pip？见仓库 README 的 pip 安装一节——wheel 安装时带 `[all]` extra 获得完整免费功能集。）运行命令前请替换版本与数据集占位符。
 
-下文中所有 `/path/to/datasets` 和 `<dataset>` 都要换成真实路径。`0.2.1` 是发布版本号——替换为你实际使用的版本。
+下文中所有 `/path/to/datasets` 和 `<dataset>` 都要换成真实路径。`0.3.0` 是发布版本号——替换为你实际使用的版本。
 
 ## 0. 输入数据格式
 
@@ -35,7 +35,7 @@ mkdir -p rt-output
 docker run --rm --network none \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.2.1 \
+  ghcr.io/simaihub/robotouchstone:0.3.0 \
   run /data/<dataset> --mode M1 --out /out/session
 ```
 
@@ -56,7 +56,7 @@ JSON 报告与机器可读裁决写在同一会话目录。免费版的报告会
 ```bash
 docker run --rm --network none \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.2.1 \
+  ghcr.io/simaihub/robotouchstone:0.3.0 \
   report --session /out/session --lang en
 ```
 
@@ -67,7 +67,7 @@ docker run --rm --network none \
 ```bash
 docker run --rm --network none \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.2.1 \
+  ghcr.io/simaihub/robotouchstone:0.3.0 \
   declare --mode M1 --out /out/declaration.yaml
 ```
 
@@ -77,7 +77,7 @@ docker run --rm --network none \
 docker run --rm --network none \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.2.1 \
+  ghcr.io/simaihub/robotouchstone:0.3.0 \
   run /data/<dataset> --mode M1 \
     --declaration /out/declaration.yaml \
     --out /out/session-with-declaration
@@ -91,7 +91,7 @@ docker run --rm --network none \
 docker run --rm --network host \
   -v /path/to/datasets:/data:ro \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.2.1 \
+  ghcr.io/simaihub/robotouchstone:0.3.0 \
   ui --data-root /data --session-root /out/ui --port 8765 --no-browser
 ```
 
@@ -107,7 +107,7 @@ docker volume create robotouchstone-home
 docker run --rm --network none \
   -v "$PWD/activation:/activation:ro" \
   -v robotouchstone-home:/home/touchstone/.robotouchstone \
-  ghcr.io/simaihub/robotouchstone:0.2.1 \
+  ghcr.io/simaihub/robotouchstone:0.3.0 \
   activate /activation/robotouchstone-activation-<customer>.zip
 ```
 
@@ -118,7 +118,7 @@ docker run --rm --network none \
 ```bash
 docker run --rm --network none \
   -v "$PWD/rt-output:/out" \
-  ghcr.io/simaihub/robotouchstone:0.2.1 \
+  ghcr.io/simaihub/robotouchstone:0.3.0 \
   purge --session /out/session --yes
 ```
 

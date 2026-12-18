@@ -14,7 +14,7 @@
 
 ## 2. 固定版本
 
-可复现的审计应使用版本标签而非 `latest`——下面的命令以 `0.2.1` 为例，替换为实际发布版本。在采购或验收证据中记录版本号。
+可复现的审计应使用版本标签而非 `latest`——下面的命令以 `0.3.0` 为例，替换为实际发布版本。在采购或验收证据中记录版本号。
 
 ## 3. 校验发布文件 checksum
 
@@ -37,7 +37,7 @@ scripts/verify_checksums.sh SHA256SUMS.txt
 拉取镜像后检查：
 
 ```bash
-docker image inspect ghcr.io/simaihub/robotouchstone:0.2.1 \
+docker image inspect ghcr.io/simaihub/robotouchstone:0.3.0 \
   --format '{{json .RepoDigests}}'
 ```
 
