@@ -9,4 +9,7 @@ if [ ! -f "$sums" ]; then
   exit 1
 fi
 
-sha256sum --check "$sums"
+# Artifact paths inside the checksum file are relative to its own directory —
+# resolve there so the script works no matter where it is invoked from.
+cd "$(dirname "$sums")"
+sha256sum --check "$(basename "$sums")"

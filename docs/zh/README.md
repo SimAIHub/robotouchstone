@@ -37,7 +37,16 @@ RoboTouchstone 回答一个问题：**这份机器人演示数据，适不适合
 
 ## 快速上手（三步）
 
-**1. 运行 M1 审计**——一行准备、一条命令（首次运行 docker 会自动拉取镜像）。把 `/path/to/datasets` 和 `<dataset>` 换成真实路径：
+**1. 运行 M1 审计**——一行准备、一条命令（首次运行 docker 会自动拉取镜像）。把 `/path/to/datasets` 和 `<dataset>` 换成真实路径。支持的输入格式：**LeRobot v3/v2 数据集目录**（含 `meta/info.json`、`data/`、`videos/`）与 **HDF5**（单文件或逐 episode 文件，识别 `episodes/`、`data/` 即 robomimic 风格的分组）；ROS bag/MCAP、RLDS 等格式本期不支持，会如实报「无法评估」而不会错误审计。
+
+手头没有数据？可以先用公开示例数据集 [`lerobot/pusht`](https://huggingface.co/datasets/lerobot/pusht)（8MB、206 episodes、LeRobot v3、MIT 许可）走通全流程：
+
+```bash
+pip install huggingface_hub   # 宿主机上装一次即可
+huggingface-cli download lerobot/pusht --repo-type dataset --local-dir ./datasets/pusht
+```
+
+然后下面命令里的 `/path/to/datasets` 用 `./datasets`、`<dataset>` 用 `pusht`。这份干净数据的裁决应是「可训练」——重点在浏览报告：跨用途适配快览与逐 episode 质量导出展示了审计的测量维度。
 
 ```bash
 mkdir -p rt-output   # 输出目录必须你先建：容器以非 root 运行，docker 自动创建的目录属 root 会写不进去

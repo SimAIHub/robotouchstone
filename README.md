@@ -48,7 +48,7 @@ Windows and macOS use is not ruled out, but should be treated as unverified unti
 
 ## Quick start
 
-Three steps. Replace `/path/to/datasets` and `<dataset>` with real paths.
+Three steps. Replace `/path/to/datasets` and `<dataset>` with real paths — LeRobot v3/v2 directories and HDF5 robot datasets are supported (details and a small public sample dataset you can download in seconds: [docs/quickstart.md](docs/quickstart.md)).
 
 **1. Run an M1 audit** — one setup line, one command (docker pulls the image automatically on first use):
 
